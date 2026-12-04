@@ -6,6 +6,12 @@ use Tests\TestCase;
 class OrderTest extends TestCase
 {
     use RefreshDatabase;
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['services.api_token' => 'test-token']);
+        $this->withToken('test-token');
+    }
     public function test_order_allocates_stock_and_retry_is_idempotent(): void
     {
         Product::create(['sku' => 'BAG-01', 'name' => 'Leather Bag', 'stock' => 5]);
