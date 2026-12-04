@@ -34,5 +34,8 @@ On Windows PowerShell use `Copy-Item .env.example .env` and `New-Item database/d
 - POST `/api/orders`: `{"external_id":"ORDER-100","items":[{"sku":"BAG-01","quantity":2}]}`
 - POST `/api/webhooks/orders`: same JSON with `X-Webhook-Signature` equal to HMAC-SHA256 of raw JSON bytes, hex-encoded using `ORDER_WEBHOOK_SECRET`.
 
-### Limitations
-This is a demonstration starter, **not production-ready or fully runtime-validated**. Public endpoints currently omit authentication; protect them before deploying. For concurrent duplicate submissions, unique IDs alone do not fully handle every race; implement explicit conflict resolution and payload comparison. SQLite locking differs from MySQL. Asynchronous sync, Redis, CI, external marketplace integration and deployment are roadmap features, not implemented features.
+## Integration and security
+Set INVENTORY_API_TOKEN to a strong random value; send it as a Bearer token. Configure CATALOG_URL and CATALOG_TOKEN for the generic catalog adapter. Run php artisan catalog:sync or php artisan schedule:run from cron. See [API](docs/api.md) and [schema](docs/schema.md). Private CSV, JSON and XML feeds are available.
+
+## Limitations
+Portfolio code; runtime tests not verified. Generic upstream adapter, not a live Shopify integration. Concurrent duplicate orders and stock snapshot reconciliation require further hardening. No external alert delivery. Use HTTPS and replace example secrets before deployment.
